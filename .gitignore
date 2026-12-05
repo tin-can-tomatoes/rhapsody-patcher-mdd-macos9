@@ -1,0 +1,23 @@
+# Meson build directories
+/build/
+/build-*/
+
+# Outputs of a manual build
+*.o
+*.xcoff
+*.pef
+*.bin
+
+# Apple's BootX header, if extracted here by mistake: never commit
+/bootx/
+BootX-header.orig
+bootx_orig.h
+bootx_additions.h
+
+# Backups the app writes next to itself, if copied here
+BootX header backup
+BootX header previous
+ATYRage_ndrv backup
+
+# created by Meson when it configures subprojects
+/subprojects/.wraplock
