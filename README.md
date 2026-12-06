@@ -225,4 +225,4 @@ common/                     rhapsody-patcher-common (git submodule): the patch l
 subprojects/common          symbolic link to ../common, for Meson
 ```
 
-No licence has been chosen for this code yet.
+Licensed under the MIT License; see [LICENSE](LICENSE).
