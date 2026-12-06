@@ -63,9 +63,9 @@ Mac OS 9, or with `rhap-mdd-patch DISK apply bootx` from Linux
 
 ## Status on real hardware
 
-The owner has run versions up to 0.7 on the MDD under Mac OS 9. These reports
+The owner has run versions up to 0.8 on the MDD under Mac OS 9. These reports
 come from the person who ran the app; no log or photograph of the runs was
-examined. Version 0.8 has not yet been run on real hardware.
+examined.
 
 Confirmed on the MDD:
 
@@ -78,18 +78,19 @@ Confirmed on the MDD:
   up the saved 1920x1080 from boot, and with 0.7 the scripted `Sime` step of
   the v3 header was confirmed.
 - With 0.7, the v3 header put a clean installation not configured as a
-  server into an endless restart loop (see above); 0.8 fixes this, but the
-  fix (v4) itself has not yet run on real hardware.
+  server into an endless restart loop (see above); 0.8 fixes this.
+- With 0.8, on a disk freshly written from a clean post-install image of the system and after
+  resetting the Mac's parameter RAM: every row applied; the Rhapsody volume was
+  chosen with Mac OS 9's Startup Disk control panel and the MDD started from it;
+  the first-run assistant completed; there was no restart loop; and a
+  resolution chosen in Monitors was still in effect after a restart.
 
 Not confirmed on hardware (no result reported):
 
-- the v4 header (0.8): that it boots the MDD and lets `0200_Tune` settle
-  the server flag with one restart;
-- whether the Rage 128 driver's start-up change (0.3) keeps the chosen
-  resolution after a restart;
-- whether the early-NVRAM kernel patch (0.5) does; the patched kernel has
-  only been booted in an emulated Old World machine, which does not exercise
-  the New World path;
+- which of the three resolution-related changes are needed: the `Sime` step
+  of the boot script, the Rage 128 driver's start-up change (0.3) and the
+  early-NVRAM kernel patch (0.5) were all applied when the resolution
+  persisted, and no run has left one of them out;
 - what the Finder's Shut Down or Restart does while a scan or patch runs
   (not tried).
 
@@ -99,8 +100,7 @@ CD image, and for 0.8 the updates v2 -> v4 and v3 -> v4 and Undo through the
 "previous" file), 0.7 in an emulated Old World machine, and for 0.8 a disk
 image with the v4 header and the kernel patches booted to the login window in
 an emulated Old World machine (QEMU `g3beige`; the MDD-only part of the boot
-script does not run there). The 0.8 app itself was built but not run on any
-Mac or emulated Mac.
+script does not run there).
 
 ## Safety
 
